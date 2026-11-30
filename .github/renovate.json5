@@ -50,6 +50,29 @@
       ],
     },
     {
+      // Renovate's cron has no "every other week", so the 1st and 15th of the month approximate it.
+      matchManagers: [
+        'npm',
+      ],
+      timezone: 'Asia/Tokyo',
+      schedule: [
+        '* 12-17 1,15 * *',
+      ],
+    },
+    {
+      // tree-sitter-cli generates parser.c (and so affects the shipped binaries), so check it weekly.
+      matchManagers: [
+        'npm',
+      ],
+      matchPackageNames: [
+        'tree-sitter-cli',
+      ],
+      timezone: 'Asia/Tokyo',
+      schedule: [
+        '* 12-17 * * 6',
+      ],
+    },
+    {
       groupName: 'kotlin-and-compose',
       matchPackageNames: [
         'org.jetbrains.kotlin{.,:}**',
