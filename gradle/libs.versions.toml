@@ -1,6 +1,10 @@
 [versions]
 agp = "9.5.3"
 android-compileSdk = "37"
+# Minor API level of the compileSdk above (37.1). Compose Multiplatform 1.13.0 pulls in
+# androidx.compose 1.13.0, whose AAR metadata requires compileSdk 37.1 or later. Keep
+# `platforms;android-<major>.<minor>` in .github/actions/setup-android-deps in sync.
+android-compileSdkMinor = "1"
 android-minSdk = "26"
 android-targetSdk = "36"
 androidx-activity = "1.13.0"
