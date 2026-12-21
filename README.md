@@ -16,7 +16,7 @@ The API may change before 1.0. Android is supported via the published AAR, Compo
 
 | Platform     | Status       | Notes                                                                                                                                             |
 |--------------|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| Android      | available    | minSdk 26                                                                                                                                         |
+| Android      | available    | minSdk 28                                                                                                                                         |
 | Desktop JVM  | available    | Grammar libraries for macOS 26+ (arm64 / x86_64) and Linux with glibc 2.17+ (x64 / aarch64) are bundled in each language jar and loaded automatically; Windows still needs the library on `java.library.path` |
 | iOS          | available    | iosArm64 + iosSimulatorArm64 klibs; Apple Silicon only (no iosX64)                                                                                |
 | Web (wasmJs) | not in scope | use highlight.js / Shiki on the JS side                                                                                                           |
