@@ -438,7 +438,11 @@ extensions.configure<KotlinMultiplatformExtension>("kotlin") {
   android {
     // namespace is set via androidComponents.finalizeDsl above; the consumer DSL block
     // (which populates languageName) has not yet run when this block executes.
-    compileSdk = catalogVersionInt("android-compileSdk")
+    compileSdk {
+      version = release(catalogVersionInt("android-compileSdk")) {
+        minorApiLevel = catalogVersionInt("android-compileSdkMinor")
+      }
+    }
     minSdk = catalogVersionInt("android-minSdk")
     compilerOptions {
       jvmTarget.set(JvmTarget.JVM_17)
