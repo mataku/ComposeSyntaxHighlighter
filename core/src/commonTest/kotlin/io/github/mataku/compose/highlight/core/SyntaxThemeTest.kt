@@ -101,10 +101,27 @@ class SyntaxThemeTest {
   }
 
   @Test
-  fun bundled_themes_style_tag_and_attribute() {
+  fun bundled_themes_set_every_typed_field_and_background() {
     bundledThemes.forEach { (name, theme) ->
-      assertNotNull(theme.tag, "$name leaves tag unstyled")
-      assertNotNull(theme.attribute, "$name leaves attribute unstyled")
+      assertNotNull(theme.background, "$name has no background")
+      listOf(
+        "keyword" to theme.keyword,
+        "function" to theme.function,
+        "type" to theme.type,
+        "string" to theme.string,
+        "stringEscape" to theme.stringEscape,
+        "number" to theme.number,
+        "boolean" to theme.boolean,
+        "comment" to theme.comment,
+        "constant" to theme.constant,
+        "property" to theme.property,
+        "variable" to theme.variable,
+        "namespace" to theme.namespace,
+        "operator" to theme.operator,
+        "punctuation" to theme.punctuation,
+        "tag" to theme.tag,
+        "attribute" to theme.attribute,
+      ).forEach { (field, style) -> assertNotNull(style, "$name leaves $field unstyled") }
     }
   }
 
