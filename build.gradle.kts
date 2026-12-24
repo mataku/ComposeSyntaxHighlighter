@@ -62,4 +62,6 @@ dependencies {
   dokka(project(":languages:html"))
   dokka(project(":languages:css"))
   dokka(project(":languages:bash"))
+  dokka(project(":languages:xml"))
+  dokka(project(":languages:toml"))
 }

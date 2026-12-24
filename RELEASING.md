@@ -32,8 +32,10 @@ recognized at PR time and cut as a synchronized release across `:core` +
 2. **Changing the internal capture-name to typed-field mapping inside
    `:core`.** Verify every `:languages:*:jvmTest` golden against the modified
    `:core` before tagging.
-3. **Bumping `treesitterAbi` in `libs.versions.toml`.** Every language
-   module needs its parser regenerated; re-publish them all in lockstep.
+3. **A ktreesitter bump that narrows its accept window, or a binary-incompatible
+   `:core-api` change.** Every language module has to be re-published; see the
+   runbook in `docs/publishing.md`. Bumping `treesitterAbi` alone affects only
+   grammars whose `parser.c` is gitignored upstream (today: `swift`).
 
 ## Changes that do NOT require coordination
 

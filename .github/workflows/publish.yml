@@ -19,6 +19,13 @@ on:
           - languages/markdown
           - languages/javascript
           - languages/typescript
+          - languages/json
+          - languages/yaml
+          - languages/html
+          - languages/css
+          - languages/bash
+          - languages/xml
+          - languages/toml
       dry-run:
         description: 'Run all steps except the final Maven Central upload and tag push'
         required: false

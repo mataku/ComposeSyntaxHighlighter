@@ -126,24 +126,10 @@ default_projects=(
   :core
   :material3
   :material3-text-field
-  :languages:kotlin
-  :languages:swift
-  :languages:ruby
-  :languages:rust
-  :languages:python
-  :languages:go
-  :languages:java
-  :languages:markdown
-  :languages:javascript
-  :languages:typescript
-  :languages:json
-  :languages:yaml
-  :languages:html
-  :languages:css
-  :languages:bash
-  :languages:xml
-  :languages:toml
 )
+while IFS= read -r project; do
+  default_projects+=("${project}")
+done < <(sed -n 's/^include("\(:languages:[^"]*\)")$/\1/p' settings.gradle.kts)
 
 projects=("${@:-${default_projects[@]}}")
 

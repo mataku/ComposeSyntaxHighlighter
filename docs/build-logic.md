@@ -11,12 +11,17 @@ Per-language configuration DSL (`ComposeSyntaxHighlightLanguageExtension`):
 ```kotlin
 composeSyntaxHighlightLanguage {
     languageName.set("kotlin")
-    grammarSubmodulePath.set("tree-sitter-kotlin")
-    parserClassName.set("TreeSitterKotlin")
-    sources.set(listOf("src/scanner.c", "src/parser.c"))
-    queries.set(listOf("queries/highlights.scm"))
+    grammars {
+        create("kotlin") {
+            submodulePath.set("tree-sitter-kotlin")
+            parserClassName.set("TreeSitterKotlin")
+            sources.set(listOf("src/scanner.c", "src/parser.c"))
+            queries.set(listOf("queries/highlights.scm"))
+        }
+    }
     licenseSpdx.set("MIT")
     licenseSource.set("fwcd/tree-sitter-kotlin (MIT)")
+    licenseCopyright.set("Copyright (c) 2019 fwcd")
 }
 ```
 
@@ -41,7 +46,7 @@ commonMain  (all production code)
 └── jvmMain      (no extra source)
 ```
 
-`commonTest` runs across `androidUnitTest` and `jvmTest`. Parser-using golden tests live in `<module>/src/jvmTest/` so they can run on host JVM, loading the grammar library from the staged `jvmMain` resources.
+Parser-using golden tests live in `languages/<name>/src/sharedTest/`, which the plugin wires to `jvmTest`, `iosArm64Test` and `iosSimulatorArm64Test`, but not to `androidUnitTest` (a host unit-test JVM cannot load the Android native library). On the JVM they load the grammar library from the staged `jvmMain` resources.
 
 ## Platform notes
 
