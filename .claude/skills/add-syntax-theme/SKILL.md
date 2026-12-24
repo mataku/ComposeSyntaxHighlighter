@@ -15,13 +15,11 @@ allowed-tools:
   - Bash(grep:*)
   - Bash(ls:*)
   - Skill(git-commit)
-  - Skill(superpowers:test-driven-development)
-  - Skill(superpowers:verification-before-completion)
 ---
 
 # Adding a new built-in syntax theme
 
-The existing themes are the specification. This skill intentionally does not restate code shapes, file contents, or field lists — they drift. Derive them from the latest theme family instead.
+The existing themes are the specification. Derive code shapes and field lists from the latest theme family.
 
 ## 1. Verify the license
 
@@ -32,21 +30,20 @@ All built-in themes today are MIT. If the upstream palette is not MIT or a permi
 Identify the most recently added family (`git log --oneline -- core/src/commonMain/kotlin/io/github/mataku/compose/highlight/core/SyntaxTheme.kt`), then list everywhere it appears:
 
 ```bash
-git grep -n -i '<LatestFamily>' -- ':!docs/plans' ':!docs/specs' ':!.claude'
+git grep -n -i '<LatestFamily>' -- ':!docs/plans' ':!docs/specs' ':!.claude' ':!CHANGELOG.md'
 ```
 
-Every hit is a place the new theme must also appear (theme definition, tests, NOTICE files, `scripts/verify-notice.sh` keyword, README tables/license list, demo, sample code, API dumps). Mirror each hit's exact shape — including trailing calls, KDoc format, and ordering.
+Every hit is a place the new theme must also appear, in the same shape and order. Two hits carry the checks for the rest, so do not miss them:
+
+- `bundledThemes` in `SyntaxThemeTest` makes the tests require every typed field and a background.
+- The keyword list in `scripts/verify-notice.sh` makes CI require the NOTICE attribution. The keyword must be a substring of the new NOTICE entry.
 
 ## 3. Rules that are not visible in code
 
 - **Naming:** `<Family><Variant>` PascalCase using the upstream's canonical capitalization (`GitHubLight`, not `GithubLight`). Single-variant themes drop the suffix.
-- **Fields:** set every typed field the latest built-in theme sets, and a non-null `background`.
-- **NOTICE:** the `verify-notice.sh` keyword must be a substring that appears in the new NOTICE attribution, or the publish gate fails.
 - **Multi-variant families** get one README license bullet and one NOTICE block, not one per variant.
 
 ## 4. Verify
-
-Write the test first (TDD), then:
 
 ```bash
 ./gradlew :core:jvmTest
@@ -56,4 +53,6 @@ Write the test first (TDD), then:
 bash scripts/verify-notice.sh
 ```
 
-`verify-notice.sh` must not report missing attributions for the new family. Add a `CHANGELOG.md` entry under `## [Unreleased]`, then commit via the `git-commit` skill.
+`apiDump` updates the `.klib.api` files only on macOS. Add a `CHANGELOG.md` entry under `## [Unreleased]`.
+
+When the user asks for a commit, use the `git-commit` skill.
