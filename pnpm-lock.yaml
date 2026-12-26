@@ -186,16 +186,16 @@ importers:
   .:
     devDependencies:
       tree-sitter-cli:
-        specifier: 0.27.2
-        version: 0.27.2
+        specifier: 0.27.3
+        version: 0.27.3
 
 packages:
 
-  tree-sitter-cli@0.27.2:
-    resolution: {integrity: sha512-uuqW/tbzkGaV5pJeNYI0OwixzpXg3Ozx3XH3DXhnSz8DCrvQp5JACLr4/0y9C5AfmL6irfLoTkvN1338m8UGYw==}
+  tree-sitter-cli@0.27.3:
+    resolution: {integrity: sha512-y3DOGnPU0zSEEyKRAr5gdJdmKxZ29l5tGjg0egOEt+Whcdsqdm2bEpDpEe3IEZspCXIYipu09dDpO+jMRH5RzQ==}
     engines: {node: '>=12.0.0'}
     hasBin: true
 
 snapshots:
 
-  tree-sitter-cli@0.27.2: {}
+  tree-sitter-cli@0.27.3: {}

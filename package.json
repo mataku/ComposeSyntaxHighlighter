@@ -8,6 +8,6 @@
   },
   "packageManager": "pnpm@12.28.0",
   "devDependencies": {
-    "tree-sitter-cli": "0.27.2"
+    "tree-sitter-cli": "0.27.3"
   }
 }
